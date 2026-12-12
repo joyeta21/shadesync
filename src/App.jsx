@@ -59,7 +59,9 @@ export default function App() {
   const [gridLoading, setGridLoading] = useState(false);
   const [hourlyData, setHourlyData] = useState(null);
   const [nowIdx, setNowIdx] = useState(168);
-  const [timezone, setTimezone] = useState('UTC');
+  const [timezone, setTimezone] = useState(
+    Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  );
   const [lastUpdated, setLastUpdated] = useState(null);
   const [liveClock, setLiveClock] = useState(new Date());
 
