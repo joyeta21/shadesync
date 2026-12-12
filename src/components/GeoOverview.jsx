@@ -371,7 +371,9 @@ export default function GeoOverview({
               <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
                 <div className="font-semibold text-[#3DBB7A]">WHERE TO GO</div>
                 {areaCat === 'Low' ? (
-                  <p className="text-[#E8F1EE]/80">This area is comfortable. Protect the existing trees.</p>
+                  <p className="text-[#E8F1EE]/80">
+                    This area is comfortable. Protect the existing trees — you can also visit a nearby shaded place or park to stay cool.
+                  </p>
                 ) : bestCooler ? (
                   <p className="text-[#E8F1EE]/80">
                     {simState.locationName} is at <b>{areaCat}</b> risk. Suggested: go to <b>{coolerNames[bestCooler.id] || `Zone ${bestCooler.id}`}</b>, {bestCooler.distKm} km {bestCooler.dir} ({bestCooler.category} risk, {bestCooler.score}).

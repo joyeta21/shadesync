@@ -461,6 +461,7 @@ app.post('/api/zones/relocate', (req, res) => {
   simState.centerLat = lat;
   simState.centerLng = lng;
   simState.locationName = locationName || `Live Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+  alerts = [];
   zones.forEach((z) => {
     z.latitude = +(lat + z.offsetLat).toFixed(6);
     z.longitude = +(lng + z.offsetLng).toFixed(6);
