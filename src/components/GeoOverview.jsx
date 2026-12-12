@@ -391,6 +391,12 @@ export default function GeoOverview({
                   {areaCat === 'Critical' && 'Move to shade or indoors now.'}
                 </p>
               </div>
+              <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
+                <div className="font-semibold text-[#3DBB7A]">HOW TO ESCAPE HEAT</div>
+                <p className="text-[11px] text-[#E8F1EE]/85">
+                  Use shaded walkways or parks, drink water regularly, wear light breathable clothing, and avoid direct sun between 12 and 4 PM.
+                </p>
+              </div>
             </>
           ) : (
             <>
@@ -458,6 +464,12 @@ export default function GeoOverview({
                   {areaCat === 'Moderate' && 'Consider visiting a cooler shaded area and planting street trees.'}
                   {areaCat === 'High' && 'Avoid going out between 12 and 4 PM.'}
                   {areaCat === 'Critical' && 'Move to shade or indoors now.'}
+                </p>
+              </div>
+              <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
+                <div className="font-semibold text-[#3DBB7A]">HOW TO ESCAPE HEAT</div>
+                <p className="text-[11px] text-[#E8F1EE]/85">
+                  Use shaded walkways or parks, drink water regularly, wear light breathable clothing, and avoid direct sun between 12 and 4 PM.
                 </p>
               </div>
             </>
