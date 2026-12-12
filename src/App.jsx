@@ -97,13 +97,14 @@ export default function App() {
     return () => clearInterval(t);
   }, []);
 
-  // Fetch Open-Meteo current weather (Modelled)
+  // Fetch Open-Meteo current weather (Modelled) + timezone
   const fetchOpenMeteo = async (lat, lng) => {
     try {
       const res = await fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,shortwave_radiation`
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,shortwave_radiation&timezone=auto`
       );
       const data = await res.json();
+      if (data.timezone) setTimezone(data.timezone);
       if (data.current) {
         setOpenMeteo({
           temperature: data.current.temperature_2m,
