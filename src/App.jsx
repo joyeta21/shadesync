@@ -106,7 +106,7 @@ export default function App() {
         `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,shortwave_radiation&timezone=auto`
       );
       const data = await res.json();
-      if (data.timezone) setTimezone(data.timezone);
+      if (data.timezone && data.timezone !== 'UTC') setTimezone(data.timezone);
       if (data.current) {
         setOpenMeteo({
           temperature: data.current.temperature_2m,
@@ -131,7 +131,7 @@ export default function App() {
       if (data.cells) setGridCells(data.cells);
       if (data.hourly) setHourlyData(data.hourly);
       if (typeof data.nowIdx === 'number') setNowIdx(data.nowIdx);
-      if (data.timezone) setTimezone(data.timezone);
+      if (data.timezone && data.timezone !== 'UTC') setTimezone(data.timezone);
       if (data.lastUpdated) setLastUpdated(data.lastUpdated);
     } catch {
       // ignore

@@ -367,9 +367,29 @@ export default function GeoOverview({
           </div>
 
           {areaData?.unavailable ? (
-            <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] text-xs text-amber-300">
-              Area data unavailable
-            </div>
+            <>
+              <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
+                <div className="font-semibold text-[#3DBB7A]">WHERE TO GO</div>
+                {areaCat === 'Low' ? (
+                  <p className="text-[#E8F1EE]/80">This area is comfortable. Protect the existing trees.</p>
+                ) : bestCooler ? (
+                  <p className="text-[#E8F1EE]/80">
+                    {simState.locationName} is at <b>{areaCat}</b> risk. Suggested: go to <b>{coolerNames[bestCooler.id] || `Zone ${bestCooler.id}`}</b>, {bestCooler.distKm} km {bestCooler.dir} ({bestCooler.category} risk, {bestCooler.score}).
+                  </p>
+                ) : (
+                  <p className="text-[#E8F1EE]/75">Stay indoors, drink water, and avoid direct sun.</p>
+                )}
+              </div>
+              <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
+                <div className="font-semibold text-[#3DBB7A]">BY RISK LEVEL</div>
+                <p className="text-[11px] text-[#E8F1EE]/85">
+                  {areaCat === 'Low' && 'This area is comfortable. Protect the existing trees.'}
+                  {areaCat === 'Moderate' && 'Consider visiting a cooler shaded area and planting street trees.'}
+                  {areaCat === 'High' && 'Avoid going out between 12 and 4 PM.'}
+                  {areaCat === 'Critical' && 'Move to shade or indoors now.'}
+                </p>
+              </div>
+            </>
           ) : (
             <>
               {/* WHERE TO GO */}
