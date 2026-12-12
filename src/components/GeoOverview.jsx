@@ -351,7 +351,7 @@ export default function GeoOverview({
       {/* Bottom Row: AI Climate Intelligence, Zone Risk Ranking, Risk Distribution (49 cells), Recent Alerts */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* AI Climate Intelligence */}
-        <div className="lg:col-span-1 bg-[#111F22] border border-[#1F3437] rounded-xl p-4 space-y-2.5 max-h-96 overflow-y-auto">
+        <div className="lg:col-span-1 bg-[#111F22] border border-[#1F3437] rounded-xl p-4 space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#E8F1EE]/80 flex items-center gap-1.5">
               <BrainCircuit className="w-4 h-4 text-[#3DBB7A]" />
