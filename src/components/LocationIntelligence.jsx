@@ -214,7 +214,7 @@ export default function LocationIntelligence() {
       <div className="bg-[#111F22] border border-[#1F3437] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#E8F1EE] tracking-tight">
-            SHADE SYNC – LOCATION INTELLIGENCE
+            SHADE SYNC
           </h1>
           <p className="text-xs text-[#E8F1EE]/65 mt-0.5">
             Personalised environmental monitoring, heat-risk prediction and intelligent alerts.
