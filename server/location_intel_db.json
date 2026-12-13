@@ -18,7 +18,7 @@
         "solar_radiation": 757,
         "uv_index": 6.2,
         "timezone": "Asia/Kolkata",
-        "timestamp": "2026-12-13T05:22:09.861Z",
+        "timestamp": "2026-12-13T05:27:08.581Z",
         "source": "Open-Meteo (Live)"
       },
       "risk": {
@@ -34,7 +34,7 @@
         ],
         "explanation": "Heat risk is moderate due to warm air temperature and solar exposure.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T05:22:09.861Z"
+        "timestamp": "2026-12-13T05:27:08.581Z"
       },
       "previousRisk": {
         "score": 40,
@@ -49,7 +49,7 @@
         ],
         "explanation": "Heat risk is moderate due to warm air temperature and solar exposure.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T05:21:08.067Z"
+        "timestamp": "2026-12-13T05:26:08.185Z"
       },
       "hourly": [
         {

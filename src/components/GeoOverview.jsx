@@ -358,7 +358,7 @@ export default function GeoOverview({
               </h3>
               <span className="text-[10px] text-[#3DBB7A]">Open-Meteo: Modelled</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <CircularGauge label="Temp" value={currentWeather.temperature} unit="°C" max={50} />
               <CircularGauge label="Humidity" value={currentWeather.humidity} unit="%" max={100} />
               <CircularGauge label="Solar" value={currentWeather.solar} unit="W/m²" max={1100} />
