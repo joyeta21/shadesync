@@ -704,12 +704,14 @@ app.post('/api/grid/analyze', async (req, res) => {
   // Fetch Open-Meteo 14-day hourly (past 7 days + next 7 days) for center
   let hourly = null;
   let timezone = 'UTC';
+  let utcOffsetSeconds = 0;
   try {
     const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${cLat.toFixed(4)}&longitude=${cLng.toFixed(4)}&hourly=temperature_2m,relative_humidity_2m,shortwave_radiation,wind_speed_10m,surface_pressure,visibility&past_days=7&forecast_days=7&timezone=auto`;
     const omResp = await fetch(omUrl);
     const omData = await omResp.json();
     hourly = omData.hourly || null;
     timezone = omData.timezone || 'UTC';
+    utcOffsetSeconds = omData.utc_offset_seconds || 0;
   } catch {
     hourly = null;
   }
@@ -737,7 +739,7 @@ app.post('/api/grid/analyze', async (req, res) => {
   // Match nowIdx to current local hour using utc_offset_seconds
   let nowIdx = 168;
   if (hourly && hourly.time) {
-    const offsetMs = (omData?.utc_offset_seconds || 0) * 1000;
+    const offsetMs = utcOffsetSeconds * 1000;
     const localIsoHour = new Date(Date.now() + offsetMs).toISOString().slice(0, 13);
     const found = hourly.time.findIndex((t) => t.startsWith(localIsoHour));
     nowIdx = found >= 0 ? found : Math.min(hourly.time.length - 1, 168);
