@@ -3,6 +3,7 @@ const http = require('http');
 const { WebSocketServer } = require('ws');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 
 const app = express();
 app.use(cors());
@@ -896,10 +897,21 @@ app.post('/api/ai/area-suggestions', async (req, res) => {
   }
 });
 
+const { registerLocationMonitorRoutes } = require('./locationMonitor');
+registerLocationMonitorRoutes(app, (msg) => {
+  const str = JSON.stringify(msg);
+  wss.clients.forEach((c) => {
+    if (c.readyState === 1) c.send(str);
+  });
+});
+
 // Serve static frontend in production
 const distPath = path.join(__dirname, '..', 'dist');
 app.use(express.static(distPath));
 app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
+app.get('/location-monitor', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
