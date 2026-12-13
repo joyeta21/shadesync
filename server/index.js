@@ -758,7 +758,10 @@ app.post('/api/grid/analyze', async (req, res) => {
     const sT = Math.min(100, Math.max(0, ((baseTemp - 20) / 22) * 100));
     const sS = Math.min(100, Math.max(0, (baseSolar / 1000) * 100));
     const sH = Math.min(100, Math.max(0, (baseHum / 100) * 50));
-    const score = Math.min(100, Math.max(0, Math.round(0.45 * sT + 0.35 * sS + 0.2 * sH + osmAdj - baseWind * 0.3)));
+    let score = Math.min(100, Math.max(0, Math.round(0.45 * sT + 0.35 * sS + 0.2 * sH + osmAdj - baseWind * 0.3)));
+    if (baseTemp >= 40) score = Math.max(80, score);
+    else if (baseTemp >= 36) score = Math.max(60, score);
+    else if (baseTemp >= 32) score = Math.max(40, score);
     const category = classifyRisk(score);
     if (category === 'Moderate' || category === 'High' || category === 'Critical') {
       addAlert(

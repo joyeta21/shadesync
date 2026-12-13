@@ -467,7 +467,7 @@ export default function GeoOverview({
               <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
                 <div className="font-semibold text-[#3DBB7A]">HOW TO ESCAPE HEAT</div>
                 <p className="text-[11px] text-[#E8F1EE]/85">
-                  {areaCat === 'Low'
+                  {areaCat === 'Low' && currentWeather.temperature < 32
                     ? `${simState.locationName} is mild (${currentWeather.temperature}°C, UV ${currentWeather.uv}). Outdoor walking is comfortable; use shaded paths if UV is above 5.`
                     : `${simState.locationName} is ${currentWeather.temperature}°C with ${currentWeather.humidity}% humidity and UV ${currentWeather.uv}. ${
                         bestCooler
@@ -548,7 +548,7 @@ export default function GeoOverview({
               <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
                 <div className="font-semibold text-[#3DBB7A]">HOW TO ESCAPE HEAT</div>
                 <p className="text-[11px] text-[#E8F1EE]/85">
-                  {areaCat === 'Low'
+                  {areaCat === 'Low' && currentWeather.temperature < 32
                     ? `${simState.locationName} is mild (${currentWeather.temperature}°C, UV ${currentWeather.uv}). Outdoor walking is comfortable; use shaded paths if UV is above 5.`
                     : `${simState.locationName} is ${currentWeather.temperature}°C with ${currentWeather.humidity}% humidity and UV ${currentWeather.uv}. ${
                         bestCooler
