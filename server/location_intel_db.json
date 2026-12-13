@@ -8,48 +8,48 @@
       "status": "active",
       "createdAt": "2026-12-13T02:50:51.084Z",
       "observation": {
-        "temperature": 26.3,
-        "apparent_temperature": 26.9,
-        "humidity": 39,
-        "wind_speed": 6.7,
-        "wind_gusts": 23.8,
+        "temperature": 27.4,
+        "apparent_temperature": 28.2,
+        "humidity": 35,
+        "wind_speed": 6.8,
+        "wind_gusts": 24.5,
         "precipitation_probability": 0,
         "precipitation": 0,
-        "solar_radiation": 757,
-        "uv_index": 6.2,
+        "solar_radiation": 811,
+        "uv_index": 6.35,
         "timezone": "Asia/Kolkata",
-        "timestamp": "2026-12-13T05:27:08.581Z",
+        "timestamp": "2026-12-13T05:47:08.950Z",
         "source": "Open-Meteo (Live)"
       },
       "risk": {
-        "score": 40,
+        "score": 43,
         "category": "MODERATE",
         "factors": [
-          "Temperature: 26.3°C",
-          "Feels-like: 26.9°C",
-          "Humidity: 39%",
-          "Wind speed: 6.7 km/h",
-          "Solar: 757 W/m²",
-          "UV Index: 6.2"
+          "Temperature: 27.4°C",
+          "Feels-like: 28.2°C",
+          "Humidity: 35%",
+          "Wind speed: 6.8 km/h",
+          "Solar: 811 W/m²",
+          "UV Index: 6.35"
         ],
         "explanation": "Heat risk is moderate due to warm air temperature and solar exposure.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T05:27:08.581Z"
+        "timestamp": "2026-12-13T05:47:08.950Z"
       },
       "previousRisk": {
-        "score": 40,
+        "score": 43,
         "category": "MODERATE",
         "factors": [
-          "Temperature: 26.3°C",
-          "Feels-like: 26.9°C",
-          "Humidity: 39%",
-          "Wind speed: 6.7 km/h",
-          "Solar: 757 W/m²",
-          "UV Index: 6.2"
+          "Temperature: 27.4°C",
+          "Feels-like: 28.2°C",
+          "Humidity: 35%",
+          "Wind speed: 6.8 km/h",
+          "Solar: 811 W/m²",
+          "UV Index: 6.35"
         ],
         "explanation": "Heat risk is moderate due to warm air temperature and solar exposure.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T05:26:08.185Z"
+        "timestamp": "2026-12-13T05:46:06.234Z"
       },
       "hourly": [
         {
@@ -178,7 +178,7 @@
           "wind_gusts": 20.2,
           "precipitation_probability": 0,
           "solar_radiation": 456,
-          "uv_index": 3.55,
+          "uv_index": 3.5,
           "riskScore": 27,
           "riskCategory": "MODERATE"
         },
@@ -191,7 +191,7 @@
           "wind_gusts": 23.4,
           "precipitation_probability": 0,
           "solar_radiation": 659,
-          "uv_index": 5.25,
+          "uv_index": 5,
           "riskScore": 36,
           "riskCategory": "MODERATE"
         },
@@ -204,8 +204,8 @@
           "wind_gusts": 24.8,
           "precipitation_probability": 0,
           "solar_radiation": 797,
-          "uv_index": 6.6,
-          "riskScore": 44,
+          "uv_index": 6.2,
+          "riskScore": 43,
           "riskCategory": "MODERATE"
         },
         {
@@ -217,8 +217,8 @@
           "wind_gusts": 24.5,
           "precipitation_probability": 0,
           "solar_radiation": 853,
-          "uv_index": 7.25,
-          "riskScore": 49,
+          "uv_index": 6.9,
+          "riskScore": 48,
           "riskCategory": "MODERATE"
         },
         {
@@ -230,7 +230,7 @@
           "wind_gusts": 24.1,
           "precipitation_probability": 0,
           "solar_radiation": 838,
-          "uv_index": 7.15,
+          "uv_index": 7.1,
           "riskScore": 50,
           "riskCategory": "HIGH"
         },
@@ -243,7 +243,7 @@
           "wind_gusts": 25.6,
           "precipitation_probability": 0,
           "solar_radiation": 746,
-          "uv_index": 6.15,
+          "uv_index": 6.05,
           "riskScore": 47,
           "riskCategory": "MODERATE"
         },
@@ -256,8 +256,8 @@
           "wind_gusts": 27,
           "precipitation_probability": 0,
           "solar_radiation": 583,
-          "uv_index": 4.5,
-          "riskScore": 42,
+          "uv_index": 4.15,
+          "riskScore": 41,
           "riskCategory": "MODERATE"
         },
         {
@@ -269,7 +269,7 @@
           "wind_gusts": 27.4,
           "precipitation_probability": 0,
           "solar_radiation": 371,
-          "uv_index": 2.5,
+          "uv_index": 2.25,
           "riskScore": 34,
           "riskCategory": "MODERATE"
         },
@@ -282,7 +282,7 @@
           "wind_gusts": 29.2,
           "precipitation_probability": 0,
           "solar_radiation": 144,
-          "uv_index": 0.8,
+          "uv_index": 0.75,
           "riskScore": 25,
           "riskCategory": "MODERATE"
         },
@@ -372,7 +372,7 @@
           "tempMin": 16.1,
           "apparentMax": 31.2,
           "windMax": 12.2,
-          "uvMax": 7.25,
+          "uvMax": 7.1,
           "precipProbMax": 0
         },
         {
@@ -381,7 +381,7 @@
           "tempMin": 18.2,
           "apparentMax": 33,
           "windMax": 9.9,
-          "uvMax": 7.25,
+          "uvMax": 7.15,
           "precipProbMax": 0
         },
         {
@@ -390,7 +390,7 @@
           "tempMin": 19.3,
           "apparentMax": 31.9,
           "windMax": 14.7,
-          "uvMax": 7.35,
+          "uvMax": 5.4,
           "precipProbMax": 2
         },
         {
@@ -408,7 +408,7 @@
           "tempMin": 17.4,
           "apparentMax": 29.8,
           "windMax": 11.7,
-          "uvMax": 7.25,
+          "uvMax": 7.35,
           "precipProbMax": 0
         },
         {
@@ -417,7 +417,7 @@
           "tempMin": 17.1,
           "apparentMax": 28.8,
           "windMax": 12.3,
-          "uvMax": 5.5,
+          "uvMax": 7.45,
           "precipProbMax": 0
         },
         {
@@ -426,7 +426,7 @@
           "tempMin": 16.5,
           "apparentMax": 26.6,
           "windMax": 15,
-          "uvMax": 6.8,
+          "uvMax": 7.45,
           "precipProbMax": 0
         }
       ],

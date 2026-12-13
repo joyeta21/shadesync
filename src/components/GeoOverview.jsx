@@ -467,7 +467,13 @@ export default function GeoOverview({
               <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
                 <div className="font-semibold text-[#3DBB7A]">HOW TO ESCAPE HEAT</div>
                 <p className="text-[11px] text-[#E8F1EE]/85">
-                  Use shaded walkways or parks, drink water regularly, wear light breathable clothing, and avoid direct sun between 12 and 4 PM.
+                  {areaCat === 'Low'
+                    ? `${simState.locationName} is mild (${currentWeather.temperature}°C, UV ${currentWeather.uv}). Outdoor walking is comfortable; use shaded paths if UV is above 5.`
+                    : `${simState.locationName} is ${currentWeather.temperature}°C with ${currentWeather.humidity}% humidity and UV ${currentWeather.uv}. ${
+                        bestCooler
+                          ? `Head ${bestCooler.distKm} km ${bestCooler.dir} toward ${coolerNames[bestCooler.id] || `Zone ${bestCooler.id}`} (${bestCooler.category} ${bestCooler.score}). `
+                          : ''
+                      }${currentWeather.humidity >= 70 ? 'High humidity slows sweat cooling—stay hydrated and rest in AC/shade. ' : 'Drink water regularly and wear light clothing. '}${currentWeather.uv >= 6 ? 'High UV: avoid direct sun 12–4 PM.' : ''}`}
                 </p>
               </div>
             </>
@@ -542,7 +548,13 @@ export default function GeoOverview({
               <div className="p-2.5 rounded-lg bg-[#0B1416] border border-[#1F3437] space-y-1 text-xs">
                 <div className="font-semibold text-[#3DBB7A]">HOW TO ESCAPE HEAT</div>
                 <p className="text-[11px] text-[#E8F1EE]/85">
-                  Use shaded walkways or parks, drink water regularly, wear light breathable clothing, and avoid direct sun between 12 and 4 PM.
+                  {areaCat === 'Low'
+                    ? `${simState.locationName} is mild (${currentWeather.temperature}°C, UV ${currentWeather.uv}). Outdoor walking is comfortable; use shaded paths if UV is above 5.`
+                    : `${simState.locationName} is ${currentWeather.temperature}°C with ${currentWeather.humidity}% humidity and UV ${currentWeather.uv}. ${
+                        bestCooler
+                          ? `Head ${bestCooler.distKm} km ${bestCooler.dir} toward ${coolerNames[bestCooler.id] || `Zone ${bestCooler.id}`} (${bestCooler.category} ${bestCooler.score}). `
+                          : ''
+                      }${currentWeather.humidity >= 70 ? 'High humidity slows sweat cooling—stay hydrated and rest in AC/shade. ' : 'Drink water regularly and wear light clothing. '}${currentWeather.uv >= 6 ? 'High UV: avoid direct sun 12–4 PM.' : ''}`}
                 </p>
               </div>
             </>
