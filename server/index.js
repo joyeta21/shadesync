@@ -757,11 +757,11 @@ app.post('/api/grid/analyze', async (req, res) => {
     const sH = Math.min(100, Math.max(0, (baseHum / 100) * 50));
     const score = Math.min(100, Math.max(0, Math.round(0.45 * sT + 0.35 * sS + 0.2 * sH + osmAdj - baseWind * 0.3)));
     const category = classifyRisk(score);
-    if (category === 'High' || category === 'Critical') {
+    if (category === 'Moderate' || category === 'High' || category === 'Critical') {
       addAlert(
         cell.id,
-        category === 'Critical' ? 'CRITICAL_HEAT' : 'HIGH_HEAT',
-        category === 'Critical' ? 'critical' : 'warning',
+        category === 'Moderate' ? 'ADVISORY' : category === 'Critical' ? 'CRITICAL_HEAT' : 'HIGH_HEAT',
+        category === 'Moderate' ? 'advisory' : category === 'Critical' ? 'critical' : 'warning',
         `${simState.locationName}: ${category} heat risk (${score}/100) in cell ${cell.id}.`
       );
     }

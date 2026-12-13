@@ -59,6 +59,7 @@ export default function GeoOverview({
   const [coolerRoute, setCoolerRoute] = useState(null);
   const [coolerNames, setCoolerNames] = useState({});
   const [areaData, setAreaData] = useState(null);
+  const [heatWaveBanner, setHeatWaveBanner] = useState(null);
 
   useEffect(() => {
     setTimeIdx(nowIdx || 168);
@@ -173,6 +174,36 @@ export default function GeoOverview({
   const bestCooler = coolerCandidates[0] || null;
   const altCoolers = coolerCandidates.slice(1, 3);
 
+  const triggerHeatWaveAlert = (isTest = false) => {
+    const placeText = bestCooler
+      ? `${coolerNames[bestCooler.id] || `Zone ${bestCooler.id}`}, ${bestCooler.distKm} km`
+      : 'indoors and drink water';
+    const msg = `Heat wave in ${simState.locationName}. Go to ${placeText}. Tap for directions.`;
+    setHeatWaveBanner({ msg, isTest, place: bestCooler });
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      new Notification(isTest ? 'ShadeSync (Test): Heat Wave Alert' : 'ShadeSync: Heat Wave Alert', {
+        body: `${msg} (ShadeSync estimate, not an official IMD warning)`,
+      });
+    }
+  };
+
+  // IMD Heat Wave Check (every 15 min, once per area per day)
+  useEffect(() => {
+    const checkIMD = () => {
+      const todayKey = `hw_${simState.locationName}_${new Date().toISOString().slice(0, 10)}`;
+      if (localStorage.getItem(todayKey)) return;
+      const normalTemp = 34.0; // historical baseline
+      const isHeatWave = peakTemp >= 45 || (peakTemp >= 40 && peakTemp - normalTemp >= 4.5);
+      if (isHeatWave) {
+        localStorage.setItem(todayKey, '1');
+        triggerHeatWaveAlert(false);
+      }
+    };
+    checkIMD();
+    const id = setInterval(checkIMD, 15 * 60 * 1000);
+    return () => clearInterval(id);
+  }, [peakTemp, simState.locationName]);
+
   // Fetch area-specific Overpass data (trees, buildings, roads, named parks)
   useEffect(() => {
     if (!centerCell) return;
@@ -221,6 +252,34 @@ export default function GeoOverview({
 
   return (
     <div className="space-y-4">
+      {/* Heat Wave On-Screen Banner */}
+      {heatWaveBanner && (
+        <div className="bg-red-950/60 border border-red-500/50 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-red-200">
+          <div>
+            <span className="font-bold">{heatWaveBanner.isTest ? '[TEST] ' : ''}</span>
+            {heatWaveBanner.msg}{' '}
+            <span className="text-[10px] text-red-300/70">
+              (ShadeSync estimate, not an official IMD warning)
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            {heatWaveBanner.place && (
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&origin=${centerCell?.lat},${centerCell?.lng}&destination=${heatWaveBanner.place.lat},${heatWaveBanner.place.lng}&travelmode=walking`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-2.5 py-1 rounded bg-red-500 text-white font-semibold text-[10px]"
+              >
+                Directions
+              </a>
+            )}
+            <button onClick={() => setHeatWaveBanner(null)} className="text-[10px] underline">
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <KpiCard title="Grid Cells (Estimated)" value={gridCells.length} icon={<MapPin className="w-4 h-4 text-[#3DBB7A]" />} />
@@ -357,9 +416,20 @@ export default function GeoOverview({
               <BrainCircuit className="w-4 h-4 text-[#3DBB7A]" />
               AI Climate Intelligence
             </h3>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#0B1416] border border-[#1F3437] text-[#3DBB7A]">
-              {aiReport?.mode || 'Rule-based'}
-            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => typeof Notification !== 'undefined' && Notification.requestPermission()}
+                className="text-[10px] px-1.5 py-0.5 rounded bg-[#0B1416] border border-[#1F3437] text-[#3DBB7A]"
+              >
+                Enable heat alerts
+              </button>
+              <button
+                onClick={() => triggerHeatWaveAlert(true)}
+                className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300"
+              >
+                Test heat wave alert
+              </button>
+            </div>
           </div>
 
           <div className="text-xs text-[#E8F1EE]/90 font-semibold">
