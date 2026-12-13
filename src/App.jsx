@@ -29,7 +29,6 @@ const DEFAULT_WEATHER_LAYERS = [
 
 const SIDEBAR_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'location-intelligence', label: 'Location Intelligence', icon: MapPin },
   { id: 'map', label: 'Heat Map', icon: Map },
   { id: 'sensors', label: 'Sensors', icon: Cpu },
   { id: 'cooling', label: 'Cooling', icon: Droplets },
