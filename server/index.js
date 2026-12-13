@@ -662,7 +662,7 @@ app.get('/api/geocode/reverse', async (req, res) => {
     const data = await resp.json();
     const addr = data.address || {};
     const locality = addr.suburb || addr.neighbourhood || addr.quarter || addr.village || addr.town || '';
-    const city = addr.city || addr.town || addr.county || addr.state || 'Unknown Area';
+    const city = addr.city || addr.town || addr.county || addr.state || addr.country || 'Selected Area';
     const result = {
       locality,
       city,
