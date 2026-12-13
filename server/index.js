@@ -734,11 +734,12 @@ app.post('/api/grid/analyze', async (req, res) => {
     greenCount = 4;
   }
 
-  // Match nowIdx to current hour
+  // Match nowIdx to current local hour using utc_offset_seconds
   let nowIdx = 168;
   if (hourly && hourly.time) {
-    const nowIsoHour = new Date().toISOString().slice(0, 13);
-    const found = hourly.time.findIndex((t) => t.startsWith(nowIsoHour));
+    const offsetMs = (omData?.utc_offset_seconds || 0) * 1000;
+    const localIsoHour = new Date(Date.now() + offsetMs).toISOString().slice(0, 13);
+    const found = hourly.time.findIndex((t) => t.startsWith(localIsoHour));
     nowIdx = found >= 0 ? found : Math.min(hourly.time.length - 1, 168);
   }
   const heatBoost = simState.scenario === 'rising_heat' ? 8.5 : 0;
