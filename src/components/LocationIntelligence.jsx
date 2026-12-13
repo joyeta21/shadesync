@@ -55,6 +55,9 @@ export default function LocationIntelligence() {
   // Demo simulation state (clearly labelled)
   const [simTemp, setSimTemp] = useState(39);
   const [simHum, setSimHum] = useState(82);
+  const [timeIdx, setTimeIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
 
   const loadAll = async () => {
     try {
@@ -204,6 +207,14 @@ export default function LocationIntelligence() {
     return a.type.toUpperCase() === alertFilter;
   });
 
+  useEffect(() => {
+    if (!playing || !selected?.hourly?.length) return;
+    const id = setInterval(() => {
+      setTimeIdx((prev) => (prev + 1) % selected.hourly.length);
+    }, 1000 / speed);
+    return () => clearInterval(id);
+  }, [playing, speed, selected?.hourly?.length]);
+
   const obs = selected?.observation;
   const risk = selected?.risk;
   const riskStyle = RISK_STYLE[risk?.category || 'LOW'];
@@ -332,6 +343,52 @@ export default function LocationIntelligence() {
           {selected.error && (
             <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/40 text-xs text-red-300">
               {selected.error}
+            </div>
+          )}
+
+          {/* Timeline Slider */}
+          {selected.hourly?.length > 0 && (
+            <div className="bg-[#111F22] border border-[#1F3437] rounded-xl p-3 flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => setPlaying((p) => !p)}
+                className="p-2 rounded-lg bg-[#3DBB7A] text-[#0B1416] hover:bg-[#34a369]"
+              >
+                {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              </button>
+              <div className="flex items-center gap-1 text-[11px]">
+                {[1, 2, 4].map((sp) => (
+                  <button
+                    key={sp}
+                    onClick={() => setSpeed(sp)}
+                    className={`px-2 py-0.5 rounded border ${
+                      speed === sp ? 'bg-[#3DBB7A]/20 text-[#3DBB7A] border-[#3DBB7A]' : 'border-[#1F3437] text-[#E8F1EE]/60'
+                    }`}
+                  >
+                    {sp}x
+                  </button>
+                ))}
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={selected.hourly.length - 1}
+                value={timeIdx}
+                onChange={(e) => setTimeIdx(Number(e.target.value))}
+                className="flex-1 accent-[#3DBB7A]"
+              />
+              <div className="flex items-center gap-2 text-xs">
+                <span className="px-2 py-0.5 rounded bg-[#0B1416] border border-[#1F3437] text-[#3DBB7A] font-semibold">
+                  {timeIdx === 0 ? 'Now' : 'Forecast'}
+                </span>
+                <span className="font-mono text-[#E8F1EE]/80">
+                  {new Date(selected.hourly[timeIdx]?.time || Date.now()).toLocaleString([], {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </span>
+              </div>
             </div>
           )}
 

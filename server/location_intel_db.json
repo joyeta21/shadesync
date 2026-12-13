@@ -8,48 +8,48 @@
       "status": "active",
       "createdAt": "2026-12-13T02:50:51.084Z",
       "observation": {
-        "temperature": 19.7,
-        "apparent_temperature": 20.9,
-        "humidity": 78,
-        "wind_speed": 5.5,
-        "wind_gusts": 18.4,
+        "temperature": 20.7,
+        "apparent_temperature": 21.7,
+        "humidity": 71,
+        "wind_speed": 5.4,
+        "wind_gusts": 18.7,
         "precipitation_probability": 0,
         "precipitation": 0,
-        "solar_radiation": 361,
-        "uv_index": 2.85,
+        "solar_radiation": 426,
+        "uv_index": 3.3,
         "timezone": "Asia/Kolkata",
-        "timestamp": "2026-12-13T03:16:12.478Z",
+        "timestamp": "2026-12-13T03:32:12.098Z",
         "source": "Open-Meteo (Live)"
       },
       "risk": {
-        "score": 21,
+        "score": 24,
         "category": "LOW",
         "factors": [
-          "Temperature: 19.7°C",
-          "Feels-like: 20.9°C",
-          "Humidity: 78%",
-          "Wind speed: 5.5 km/h",
-          "Solar: 361 W/m²",
-          "UV Index: 2.85"
+          "Temperature: 20.7°C",
+          "Feels-like: 21.7°C",
+          "Humidity: 71%",
+          "Wind speed: 5.4 km/h",
+          "Solar: 426 W/m²",
+          "UV Index: 3.3"
         ],
         "explanation": "Thermal conditions are comfortable.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T03:16:12.478Z"
+        "timestamp": "2026-12-13T03:32:12.098Z"
       },
       "previousRisk": {
-        "score": 21,
+        "score": 24,
         "category": "LOW",
         "factors": [
-          "Temperature: 19.7°C",
-          "Feels-like: 20.9°C",
-          "Humidity: 78%",
-          "Wind speed: 5.5 km/h",
-          "Solar: 361 W/m²",
-          "UV Index: 2.85"
+          "Temperature: 20.7°C",
+          "Feels-like: 21.7°C",
+          "Humidity: 71%",
+          "Wind speed: 5.4 km/h",
+          "Solar: 426 W/m²",
+          "UV Index: 3.3"
         ],
         "explanation": "Thermal conditions are comfortable.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T03:15:12.162Z"
+        "timestamp": "2026-12-13T03:31:13.188Z"
       },
       "hourly": [
         {
