@@ -8,48 +8,48 @@
       "status": "active",
       "createdAt": "2026-12-13T02:50:51.084Z",
       "observation": {
-        "temperature": 25,
-        "apparent_temperature": 25.5,
-        "humidity": 45,
-        "wind_speed": 6.5,
-        "wind_gusts": 22.7,
+        "temperature": 26.3,
+        "apparent_temperature": 26.9,
+        "humidity": 39,
+        "wind_speed": 6.7,
+        "wind_gusts": 23.8,
         "precipitation_probability": 0,
         "precipitation": 0,
-        "solar_radiation": 683,
-        "uv_index": 5.45,
+        "solar_radiation": 757,
+        "uv_index": 6.2,
         "timezone": "Asia/Kolkata",
-        "timestamp": "2026-12-13T04:57:09.014Z",
+        "timestamp": "2026-12-13T05:15:08.827Z",
         "source": "Open-Meteo (Live)"
       },
       "risk": {
-        "score": 35,
+        "score": 40,
         "category": "MODERATE",
         "factors": [
-          "Temperature: 25°C",
-          "Feels-like: 25.5°C",
-          "Humidity: 45%",
-          "Wind speed: 6.5 km/h",
-          "Solar: 683 W/m²",
-          "UV Index: 5.45"
+          "Temperature: 26.3°C",
+          "Feels-like: 26.9°C",
+          "Humidity: 39%",
+          "Wind speed: 6.7 km/h",
+          "Solar: 757 W/m²",
+          "UV Index: 6.2"
         ],
         "explanation": "Heat risk is moderate due to warm air temperature and solar exposure.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T04:57:09.014Z"
+        "timestamp": "2026-12-13T05:15:08.828Z"
       },
       "previousRisk": {
-        "score": 35,
+        "score": 38,
         "category": "MODERATE",
         "factors": [
-          "Temperature: 25°C",
-          "Feels-like: 25.5°C",
-          "Humidity: 45%",
-          "Wind speed: 6.5 km/h",
-          "Solar: 683 W/m²",
-          "UV Index: 5.45"
+          "Temperature: 25.7°C",
+          "Feels-like: 26.2°C",
+          "Humidity: 42%",
+          "Wind speed: 6.6 km/h",
+          "Solar: 722 W/m²",
+          "UV Index: 5.85"
         ],
         "explanation": "Heat risk is moderate due to warm air temperature and solar exposure.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T04:56:08.391Z"
+        "timestamp": "2026-12-13T05:14:08.311Z"
       },
       "hourly": [
         {

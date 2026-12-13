@@ -198,6 +198,7 @@ export default function GeoOverview({
   // IMD Heat Wave Check (every 15 min, once per area per day)
   useEffect(() => {
     const checkIMD = () => {
+      setHeatWaveBanner(null);
       const todayKey = `hw_${simState.locationName}_${new Date().toISOString().slice(0, 10)}`;
       if (localStorage.getItem(todayKey)) return;
       const normalTemp = 34.0; // historical baseline
