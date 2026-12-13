@@ -29,7 +29,7 @@ const DEFAULT_WEATHER_LAYERS = [
 
 const SIDEBAR_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'location-monitor', label: 'Location Intelligence', icon: MapPin },
+  { id: 'location-intelligence', label: 'Location Intelligence', icon: MapPin },
   { id: 'map', label: 'Heat Map', icon: Map },
   { id: 'sensors', label: 'Sensors', icon: Cpu },
   { id: 'cooling', label: 'Cooling', icon: Droplets },
@@ -40,12 +40,16 @@ const SIDEBAR_ITEMS = [
 
 export default function App() {
   const [route, setRoute] = useState(
-    window.location.pathname === '/dashboard' || window.location.pathname === '/location-monitor'
+    window.location.pathname === '/dashboard' ||
+      window.location.pathname === '/location-intelligence' ||
+      window.location.pathname === '/location-monitor'
       ? window.location.pathname
       : '/'
   );
   const [activeView, setActiveView] = useState(
-    window.location.pathname === '/location-monitor' ? 'location-monitor' : 'overview'
+    window.location.pathname === '/location-intelligence' || window.location.pathname === '/location-monitor'
+      ? 'location-intelligence'
+      : 'overview'
   );
   const [role, setRole] = useState('Operator');
   const [selectedZoneId, setSelectedZoneId] = useState('Z-01');
@@ -414,7 +418,7 @@ export default function App() {
               onAckAlert={(id) => apiPost(`/api/alerts/${id}/ack`)}
             />
           )}
-          {activeView === 'location-monitor' && <LocationIntelligence />}
+          {activeView === 'location-intelligence' && <LocationIntelligence />}
           {activeView === 'map' && (
             <HeatIntelligenceMap
               gridCells={gridCells}

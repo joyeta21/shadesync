@@ -917,6 +917,9 @@ app.get('/dashboard', (req, res) => {
 app.get('/location-monitor', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
+app.get('/location-intelligence', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {

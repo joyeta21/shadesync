@@ -8,48 +8,48 @@
       "status": "active",
       "createdAt": "2026-12-13T02:50:51.084Z",
       "observation": {
-        "temperature": 18.2,
-        "apparent_temperature": 19.4,
-        "humidity": 88,
-        "wind_speed": 6,
-        "wind_gusts": 16.9,
+        "temperature": 18.9,
+        "apparent_temperature": 20.1,
+        "humidity": 84,
+        "wind_speed": 5.6,
+        "wind_gusts": 17.6,
         "precipitation_probability": 0,
         "precipitation": 0,
-        "solar_radiation": 239,
-        "uv_index": 1.9,
+        "solar_radiation": 297,
+        "uv_index": 2.35,
         "timezone": "Asia/Kolkata",
-        "timestamp": "2026-12-13T02:53:48.499Z",
+        "timestamp": "2026-12-13T03:10:09.872Z",
         "source": "Open-Meteo (Live)"
       },
       "risk": {
-        "score": 17,
+        "score": 19,
         "category": "LOW",
         "factors": [
-          "Temperature: 18.2°C",
-          "Feels-like: 19.4°C",
-          "Humidity: 88%",
-          "Wind speed: 6 km/h",
-          "Solar: 239 W/m²",
-          "UV Index: 1.9"
+          "Temperature: 18.9°C",
+          "Feels-like: 20.1°C",
+          "Humidity: 84%",
+          "Wind speed: 5.6 km/h",
+          "Solar: 297 W/m²",
+          "UV Index: 2.35"
         ],
         "explanation": "Thermal conditions are comfortable.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T02:53:48.500Z"
+        "timestamp": "2026-12-13T03:10:09.872Z"
       },
       "previousRisk": {
-        "score": 17,
+        "score": 19,
         "category": "LOW",
         "factors": [
-          "Temperature: 18.2°C",
-          "Feels-like: 19.4°C",
-          "Humidity: 88%",
-          "Wind speed: 6 km/h",
-          "Solar: 239 W/m²",
-          "UV Index: 1.9"
+          "Temperature: 18.9°C",
+          "Feels-like: 20.1°C",
+          "Humidity: 84%",
+          "Wind speed: 5.6 km/h",
+          "Solar: 297 W/m²",
+          "UV Index: 2.35"
         ],
         "explanation": "Thermal conditions are comfortable.",
         "model": "ShadeSync Heat-Risk Score (Simplified)",
-        "timestamp": "2026-12-13T02:50:53.179Z"
+        "timestamp": "2026-12-13T03:09:10.479Z"
       },
       "hourly": [
         {
@@ -443,6 +443,21 @@
     }
   ],
   "alerts": [
+    {
+      "id": "LALT-1797131170874-935",
+      "locationId": "LOC-1797130251084",
+      "locationName": "Sunkenahalli, Bengaluru",
+      "type": "Weather",
+      "title": "HIGH HUMIDITY",
+      "message": "Humidity Alert: Relative humidity in Sunkenahalli, Bengaluru reached 84%.",
+      "category": "LOW",
+      "weatherValues": {
+        "humidity": 84
+      },
+      "recommendedAction": "Monitor conditions and stay hydrated.",
+      "acknowledged": false,
+      "createdAt": "2026-12-13T03:06:10.874Z"
+    },
     {
       "id": "LALT-1797130253179-285",
       "locationId": "LOC-1797130251084",
