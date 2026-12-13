@@ -79,6 +79,7 @@ export default function GeoOverview({
         temperature: hourlyData.temperature_2m?.[timeIdx] ?? 32,
         humidity: hourlyData.relative_humidity_2m?.[timeIdx] ?? 50,
         solar: hourlyData.shortwave_radiation?.[timeIdx] ?? 600,
+        uv: hourlyData.uv_index?.[timeIdx] ?? 0,
         wind: hourlyData.wind_speed_10m?.[timeIdx] ?? 10,
         pressure: Math.round(hourlyData.surface_pressure?.[timeIdx] ?? 1012),
         visibility: +((hourlyData.visibility?.[timeIdx] ?? 10000) / 1000).toFixed(1),
@@ -88,6 +89,7 @@ export default function GeoOverview({
         temperature: 32,
         humidity: 50,
         solar: 600,
+        uv: 0,
         wind: 10,
         pressure: 1012,
         visibility: 10.0,
@@ -356,10 +358,11 @@ export default function GeoOverview({
               </h3>
               <span className="text-[10px] text-[#3DBB7A]">Open-Meteo: Modelled</span>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <CircularGauge label="Temp" value={currentWeather.temperature} unit="°C" max={50} />
               <CircularGauge label="Humidity" value={currentWeather.humidity} unit="%" max={100} />
               <CircularGauge label="Solar" value={currentWeather.solar} unit="W/m²" max={1100} />
+              <CircularGauge label="UV Index" value={currentWeather.uv} unit="" max={12} />
             </div>
           </div>
 

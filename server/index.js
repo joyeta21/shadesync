@@ -706,7 +706,7 @@ app.post('/api/grid/analyze', async (req, res) => {
   let timezone = 'UTC';
   let utcOffsetSeconds = 0;
   try {
-    const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${cLat.toFixed(4)}&longitude=${cLng.toFixed(4)}&hourly=temperature_2m,relative_humidity_2m,shortwave_radiation,wind_speed_10m,surface_pressure,visibility&past_days=7&forecast_days=7&timezone=auto`;
+    const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${cLat.toFixed(4)}&longitude=${cLng.toFixed(4)}&hourly=temperature_2m,relative_humidity_2m,shortwave_radiation,uv_index,wind_speed_10m,surface_pressure,visibility&past_days=7&forecast_days=7&timezone=auto`;
     const omResp = await fetch(omUrl);
     const omData = await omResp.json();
     hourly = omData.hourly || null;
