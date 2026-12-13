@@ -187,6 +187,14 @@ export default function GeoOverview({
     }
   };
 
+  const next24Temps = hourlyData?.temperature_2m?.slice(nowIdx, nowIdx + 24) || [];
+  const peakTemp = next24Temps.length ? Math.max(...next24Temps) : currentWeather.temperature;
+  const peakIdx = next24Temps.indexOf(peakTemp);
+  const peakTimeStr =
+    peakIdx >= 0 && hourlyData?.time?.[nowIdx + peakIdx]
+      ? new Date(hourlyData.time[nowIdx + peakIdx]).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      : '14:00';
+
   // IMD Heat Wave Check (every 15 min, once per area per day)
   useEffect(() => {
     const checkIMD = () => {
@@ -240,15 +248,6 @@ export default function GeoOverview({
   }, [bestCooler?.id, altCoolers.length]);
   const activeDevices = zones.reduce((acc, z) => acc + z.devices.filter((d) => d.state === 'on').length, 0);
   const totalDevices = zones.reduce((acc, z) => acc + z.devices.length, 0);
-
-  // Next 24h peak temp from Open-Meteo
-  const next24Temps = hourlyData?.temperature_2m?.slice(nowIdx, nowIdx + 24) || [];
-  const peakTemp = next24Temps.length ? Math.max(...next24Temps) : currentWeather.temperature;
-  const peakIdx = next24Temps.indexOf(peakTemp);
-  const peakTimeStr =
-    peakIdx >= 0 && hourlyData?.time?.[nowIdx + peakIdx]
-      ? new Date(hourlyData.time[nowIdx + peakIdx]).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      : '14:00';
 
   return (
     <div className="space-y-4">
